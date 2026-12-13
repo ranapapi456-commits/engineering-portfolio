@@ -923,9 +923,9 @@ elif page == "Contact":
 
 st.divider()
 
-footer_html = """
+st.markdown(
+    """
 <div style="text-align:center; padding:15px;">
-
     <p style="color:#42c8ed; font-weight:bold;">
         ENGR. MUHAMMAD SHAHEER ATIQ
     </p>
@@ -938,12 +938,7 @@ footer_html = """
     <p style="color:#71899e; font-size:12px;">
         © 2026 Muhammad Shaheer Atiq. All Rights Reserved.
     </p>
-
 </div>
-"""
-
-st.markdown(footer_html, unsafe_allow_html=True)
-    </div>
     """,
     unsafe_allow_html=True
 )
