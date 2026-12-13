@@ -10,7 +10,7 @@ st.set_page_config(
     page_title="Engr. Muhammad Shaheer Atiq | Portfolio",
     page_icon="⚙️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # =====================================================
@@ -26,17 +26,21 @@ PROFILE_IMAGE = BASE_DIR / "images" / "profile.webp"
 
 st.markdown("""
 <style>
+
+/* Main website background */
 .stApp {
     background: linear-gradient(135deg, #081522, #10263b);
     color: #f4f7fb;
 }
 
+/* Main content */
 .block-container {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
     padding-bottom: 3rem;
     max-width: 1200px;
 }
 
+/* Text styling */
 h1, h2, h3, h4 {
     color: #f4f7fb !important;
 }
@@ -61,6 +65,7 @@ p, li, label {
     font-size: 13px;
 }
 
+/* Project cards */
 .project-card {
     background-color: #142b40;
     border: 1px solid #24435d;
@@ -73,10 +78,51 @@ p, li, label {
     color: #42c8ed !important;
 }
 
+/* Hide sidebar */
 [data-testid="stSidebar"] {
-    background-color: #0d2032;
+    display: none;
 }
 
+/* Hide sidebar expand button */
+[data-testid="collapsedControl"] {
+    display: none;
+}
+
+/* Top logo */
+.top-logo {
+    color: #42c8ed;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding-top: 5px;
+}
+
+/* Top navigation */
+div[data-testid="stRadio"] > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+div[data-testid="stRadio"] label {
+    background-color: #142b40;
+    border: 1px solid #24435d;
+    border-radius: 8px;
+    padding: 7px 11px;
+    margin: 0;
+}
+
+div[data-testid="stRadio"] label:hover {
+    background-color: #24435d;
+}
+
+div[data-testid="stRadio"] label p {
+    color: white !important;
+    font-size: 12px;
+}
+
+/* Metrics */
 [data-testid="stMetric"] {
     background-color: #142b40;
     padding: 16px;
@@ -84,6 +130,7 @@ p, li, label {
     border: 1px solid #24435d;
 }
 
+/* Buttons */
 .stButton button {
     background-color: #42c8ed;
     color: #081522;
@@ -92,13 +139,16 @@ p, li, label {
     font-weight: bold;
 }
 
+/* Links */
 a {
     color: #42c8ed !important;
 }
 
+/* Dividers */
 hr {
     border-color: #29445b;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -108,11 +158,14 @@ hr {
 # =====================================================
 
 def section_heading(title, subtitle=None):
+
     st.markdown(
         f"<h2 class='highlight'>{title}</h2>",
         unsafe_allow_html=True
     )
+
     if subtitle:
+
         st.markdown(
             f"<p class='subtitle'>{subtitle}</p>",
             unsafe_allow_html=True
@@ -120,6 +173,7 @@ def section_heading(title, subtitle=None):
 
 
 def project_card(title, course, year, description):
+
     st.markdown(f"""
     <div class="project-card">
         <h4>{title}</h4>
@@ -132,38 +186,38 @@ def project_card(title, course, year, description):
 
 
 # =====================================================
-# SIDEBAR NAVIGATION
+# TOP NAVIGATION BAR
 # =====================================================
 
-st.sidebar.markdown(
-    "<h2 style='color:#42c8ed;'>SHAHEER.</h2>",
-    unsafe_allow_html=True
-)
+nav_col1, nav_col2 = st.columns([1, 4])
 
-st.sidebar.caption("MECHANICAL (AUTOMOTIVE) ENGINEER")
-st.sidebar.markdown("---")
+with nav_col1:
 
-page = st.sidebar.radio(
-    "NAVIGATION",
-    [
-        "Home",
-        "About Me",
-        "Education",
-        "Experience",
-        "Technical Projects",
-        "Technical Skills",
-        "Awards & Honors",
-        "Activities & Memberships",
-        "Contact"
-    ]
-)
+    st.markdown(
+        "<div class='top-logo'>SHAHEER.</div>",
+        unsafe_allow_html=True
+    )
 
-st.sidebar.markdown("---")
-st.sidebar.markdown("**Engineering Interests**")
-st.sidebar.caption("Automotive Engineering")
-st.sidebar.caption("Electric Vehicles")
-st.sidebar.caption("CFD & Structural Analysis")
-st.sidebar.caption("Sustainable Transportation")
+with nav_col2:
+
+    page = st.radio(
+        "Navigation",
+        [
+            "Home",
+            "About Me",
+            "Education",
+            "Experience",
+            "Technical Projects",
+            "Technical Skills",
+            "Awards & Honors",
+            "Activities & Memberships",
+            "Contact"
+        ],
+        horizontal=True,
+        label_visibility="collapsed"
+    )
+
+st.divider()
 
 
 # =====================================================
@@ -227,14 +281,20 @@ if page == "Home":
     with col2:
 
         if PROFILE_IMAGE.is_file():
+
             st.image(
                 str(PROFILE_IMAGE),
                 width=300,
                 caption="Engr. Muhammad Shaheer Atiq"
             )
+
         else:
+
             st.warning("Profile picture not found.")
-            st.caption("Expected location: images/profile.webp")
+
+            st.caption(
+                "Expected location: images/profile.webp"
+            )
 
     st.divider()
 
@@ -263,7 +323,9 @@ if page == "Home":
     cols = st.columns(3)
 
     for i, interest in enumerate(interests):
+
         with cols[i % 3]:
+
             st.markdown(
                 f"<div class='project-card'>"
                 f"<p style='color:#42c8ed;font-weight:bold;'>"
@@ -335,9 +397,14 @@ elif page == "Education":
         "Academic background and research experience"
     )
 
-    st.subheader("Bachelor of Science in Automotive Engineering")
+    st.subheader(
+        "Bachelor of Science in Automotive Engineering"
+    )
 
-    st.markdown("**University of Engineering and Technology, Lahore**")
+    st.markdown(
+        "**University of Engineering and Technology, Lahore**"
+    )
+
     st.caption("2021 – 2025")
 
     st.markdown("""
@@ -370,7 +437,10 @@ elif page == "Education":
 
     st.subheader("Intermediate – Pre-Engineering (FSc)")
 
-    st.markdown("**Government Islamia College, Civil Lines, Lahore**")
+    st.markdown(
+        "**Government Islamia College, Civil Lines, Lahore**"
+    )
+
     st.caption("2017 – 2019")
 
     st.write("""
@@ -382,6 +452,7 @@ elif page == "Education":
     st.subheader("Matriculation – Computer Science")
 
     st.markdown("**Hashmat Memorial School System**")
+
     st.caption("2015 – 2017")
 
     st.write("""
@@ -392,7 +463,9 @@ elif page == "Education":
 
     st.subheader("English Language Proficiency")
 
-    st.markdown("**IELTS Academic – Cambridge English Assessment**")
+    st.markdown(
+        "**IELTS Academic – Cambridge English Assessment**"
+    )
 
     st.write("""
     - Overall Band: 7.0
@@ -412,9 +485,14 @@ elif page == "Experience":
         "Professional and industrial training"
     )
 
-    st.subheader("Trainee Engineer – After-Sales Department")
+    st.subheader(
+        "Trainee Engineer – After-Sales Department"
+    )
 
-    st.markdown("**Capital Smart Motors | Lahore, Pakistan**")
+    st.markdown(
+        "**Capital Smart Motors | Lahore, Pakistan**"
+    )
+
     st.caption("27 October 2025 – Present")
 
     st.markdown("**Key Responsibilities**")
@@ -436,7 +514,9 @@ elif page == "Experience":
 
     st.divider()
 
-    st.subheader("Intern Engineer – Production & Quality Department")
+    st.subheader(
+        "Intern Engineer – Production & Quality Department"
+    )
 
     st.caption("1 July 2024 – 31 August 2024")
 
@@ -464,7 +544,9 @@ elif page == "Technical Projects":
         "Academic projects, engineering analysis and practical research"
     )
 
-    st.subheader("Computational Fluid Dynamics & Aerodynamics")
+    st.subheader(
+        "Computational Fluid Dynamics & Aerodynamics"
+    )
 
     project_card(
         "Aerodynamic Study of Wake Effects on a Formula 1 Car",
@@ -501,7 +583,9 @@ elif page == "Technical Projects":
 
     st.divider()
 
-    st.subheader("Structural Design & Mechanical Engineering")
+    st.subheader(
+        "Structural Design & Mechanical Engineering"
+    )
 
     project_card(
         "Structural Analysis and Theoretical Validation of a 22-Wheel Truck Chassis",
@@ -537,7 +621,9 @@ elif page == "Technical Projects":
 
     st.divider()
 
-    st.subheader("Thermal Systems & Vehicle Engineering")
+    st.subheader(
+        "Thermal Systems & Vehicle Engineering"
+    )
 
     project_card(
         "Experimental Analysis of Automotive Air-Conditioning Performance",
@@ -565,7 +651,9 @@ elif page == "Technical Projects":
 
     st.divider()
 
-    st.subheader("Electric Vehicles, Energy & Other Projects")
+    st.subheader(
+        "Electric Vehicles, Energy & Other Projects"
+    )
 
     project_card(
         "Design and Analysis of a Differential Planetary Transmission",
@@ -687,7 +775,9 @@ elif page == "Awards & Honors":
         "Academic achievements and recognition"
     )
 
-    st.subheader("Gold Medal – Automotive Engineering")
+    st.subheader(
+        "Gold Medal – Automotive Engineering"
+    )
 
     st.write("""
     University of Engineering and Technology, Lahore | 2025
@@ -697,7 +787,9 @@ elif page == "Awards & Honors":
 
     st.divider()
 
-    st.subheader("Chief Minister Honhaar Scholarship")
+    st.subheader(
+        "Chief Minister Honhaar Scholarship"
+    )
 
     st.write("""
     University of Engineering and Technology, Lahore | 2025
@@ -707,7 +799,9 @@ elif page == "Awards & Honors":
 
     st.divider()
 
-    st.subheader("Prime Minister Laptop Scheme")
+    st.subheader(
+        "Prime Minister Laptop Scheme"
+    )
 
     st.write("""
     2023
@@ -737,9 +831,13 @@ elif page == "Activities & Memberships":
         "Leadership, extracurricular activities and professional registration"
     )
 
-    st.subheader("Society of Automotive Engineers (SAE) – UET Lahore")
+    st.subheader(
+        "Society of Automotive Engineers (SAE) – UET Lahore"
+    )
 
-    st.markdown("**Executive – Public Relations | 2024–2025**")
+    st.markdown(
+        "**Executive – Public Relations | 2024–2025**"
+    )
 
     st.write("""
     Participated in student society activities and public
@@ -750,7 +848,9 @@ elif page == "Activities & Memberships":
 
     st.subheader("Kara Kamal")
 
-    st.markdown("**General Member – Graphic Designer | 2023–2025**")
+    st.markdown(
+        "**General Member – Graphic Designer | 2023–2025**"
+    )
 
     st.write("""
     Contributed to society activities and graphic design work.
@@ -760,7 +860,9 @@ elif page == "Activities & Memberships":
 
     st.subheader("Pakistan Engineering Council")
 
-    st.markdown("**Registered Engineer – Lifetime Membership**")
+    st.markdown(
+        "**Registered Engineer – Lifetime Membership**"
+    )
 
     st.write("""
     Professionally registered with the Pakistan Engineering Council.
@@ -781,6 +883,7 @@ elif page == "Contact":
     st.subheader("Muhammad Shaheer Atiq")
 
     st.write("Mechanical (Automotive) Engineer")
+
     st.write("Lahore, Pakistan")
 
     st.divider()
@@ -793,7 +896,9 @@ elif page == "Contact":
 
     st.markdown("### Phone")
 
-    st.markdown("[+92-313-0270884](tel:+923130270884)")
+    st.markdown(
+        "[+92-313-0270884](tel:+923130270884)"
+    )
 
     st.markdown("### LinkedIn")
 
@@ -819,15 +924,19 @@ st.divider()
 
 st.markdown("""
 <div style="text-align:center; padding:15px;">
+
     <p style="color:#42c8ed; font-weight:bold;">
         ENGR. MUHAMMAD SHAHEER ATIQ
     </p>
+
     <p style="color:#8faec5;">
         Mechanical (Automotive) Engineer |
         Engineering Portfolio
     </p>
+
     <p style="color:#71899e; font-size:12px;">
         © 2026 Muhammad Shaheer Atiq. All Rights Reserved.
     </p>
+
 </div>
 """, unsafe_allow_html=True)
