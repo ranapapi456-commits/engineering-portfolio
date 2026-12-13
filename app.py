@@ -350,23 +350,19 @@ elif page == "About Me":
     the University of Engineering and Technology, Lahore, with
     a CGPA of 3.808/4.00 and a Gold Medal for achieving the
     highest CGPA in my batch.
-
     My undergraduate studies provided a strong foundation in
     automotive engineering, mechanical design, fluid mechanics,
     thermodynamics, vehicle electronics, energy storage and
     engineering simulation.
-
     My final-year research focused on the aerodynamic wake effects
     of a Formula 1 car using Computational Fluid Dynamics (CFD)
     in ANSYS Fluent. Through this work, I developed experience
     in geometry preparation, computational domain development,
     meshing, boundary conditions and aerodynamic performance analysis.
-
     Professionally, I work in the After-Sales Department at
     Capital Smart Motors, supporting electric vehicle operations,
     dealership processes, warranty documentation and technical
     training.
-
     I am particularly interested in sustainable transportation,
     electric vehicle technologies, battery thermal management,
     engineering optimization and research and development.
