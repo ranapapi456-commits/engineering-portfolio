@@ -915,8 +915,6 @@ elif page == "Contact":
     engineering research and postgraduate studies.
     """)
 
-
-
 # =====================================================
 # FOOTER
 # =====================================================
@@ -924,21 +922,17 @@ elif page == "Contact":
 st.divider()
 
 st.markdown(
-    """
-<div style="text-align:center; padding:15px;">
-    <p style="color:#42c8ed; font-weight:bold;">
-        ENGR. MUHAMMAD SHAHEER ATIQ
-    </p>
-
-    <p style="color:#8faec5;">
-        Mechanical (Automotive) Engineer |
-        Engineering Portfolio
-    </p>
-
-    <p style="color:#71899e; font-size:12px;">
-        © 2026 Muhammad Shaheer Atiq. All Rights Reserved.
-    </p>
-</div>
-    """,
+    "<h4 style='color:#42c8ed; text-align:center;'>"
+    "ENGR. MUHAMMAD SHAHEER ATIQ</h4>",
     unsafe_allow_html=True
 )
+
+st.markdown(
+    "<p style='color:#8faec5; text-align:center;'>"
+    "Mechanical (Automotive) Engineer | Engineering Portfolio"
+    "</p>",
+    unsafe_allow_html=True
+)
+
+st.caption("© 2026 Muhammad Shaheer Atiq. All Rights Reserved.")
+
