@@ -1,20 +1,28 @@
 
 import streamlit as st
+from pathlib import Path
 
-# --------------------------------------------------
+# ==================================================
 # PAGE CONFIGURATION
-# --------------------------------------------------
+# ==================================================
 
 st.set_page_config(
-    page_title="Portfolio | Muhammad Shaheer Atiq",
+    page_title="Engineering Portfolio | Muhammad Shaheer Atiq",
     page_icon="⚙️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# --------------------------------------------------
+# ==================================================
+# PROFILE IMAGE PATH
+# ==================================================
+
+BASE_DIR = Path(__file__).parent
+PROFILE_IMAGE = BASE_DIR / "images" / "profile.webp"
+
+# ==================================================
 # CUSTOM CSS
-# --------------------------------------------------
+# ==================================================
 
 st.markdown("""
 <style>
@@ -25,12 +33,12 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background: #0b1220;
+    background-color: #0b1220;
     color: #e5e7eb;
 }
 
 [data-testid="stSidebar"] {
-    background: #111c2e;
+    background-color: #111c2e;
     border-right: 1px solid #26354a;
 }
 
@@ -39,34 +47,33 @@ html, body, [class*="css"] {
 }
 
 .main .block-container {
+    max-width: 1150px;
     padding-top: 2.5rem;
     padding-bottom: 3rem;
-    max-width: 1150px;
 }
 
 .hero {
-    padding: 35px;
-    border-radius: 18px;
     background: linear-gradient(135deg, #14243b, #102f4c);
     border: 1px solid #294766;
-    margin-bottom: 25px;
+    border-radius: 18px;
+    padding: 30px;
+    min-height: 340px;
 }
 
 .hero h1 {
-    font-size: 2.7rem;
-    font-weight: 800;
     color: #ffffff;
-    margin-bottom: 8px;
+    font-size: 2.5rem;
+    font-weight: 800;
 }
 
 .hero h3 {
     color: #60a5fa;
-    font-weight: 600;
+    font-size: 1.15rem;
 }
 
 .hero p {
     color: #cbd5e1;
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.8;
 }
 
@@ -74,25 +81,23 @@ html, body, [class*="css"] {
     color: #60a5fa;
     font-size: 1.7rem;
     font-weight: 700;
-    margin-top: 20px;
+    margin-top: 25px;
     margin-bottom: 15px;
 }
 
-.info-card {
+.info-card, .project-card {
     background: #142033;
     border: 1px solid #263b56;
     border-radius: 14px;
     padding: 22px;
-    margin-bottom: 15px;
-    min-height: 130px;
+    margin-bottom: 16px;
 }
 
-.info-card h3 {
-    color: #60a5fa;
-    font-size: 1.1rem;
+.info-card h3, .project-card h3 {
+    color: #93c5fd;
 }
 
-.info-card p {
+.info-card p, .project-card p, .project-card li {
     color: #cbd5e1;
     line-height: 1.7;
 }
@@ -106,23 +111,6 @@ html, body, [class*="css"] {
     padding: 6px 12px;
     margin: 4px;
     font-size: 0.82rem;
-}
-
-.project-card {
-    background: #142033;
-    border: 1px solid #263b56;
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 18px;
-}
-
-.project-card h3 {
-    color: #93c5fd;
-}
-
-.project-card p, .project-card li {
-    color: #cbd5e1;
-    line-height: 1.7;
 }
 
 .small-note {
@@ -140,11 +128,12 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
-# SIDEBAR NAVIGATION
-# --------------------------------------------------
+# ==================================================
+# SIDEBAR
+# ==================================================
 
 with st.sidebar:
+
     st.markdown("## ⚙️ Engineering Portfolio")
     st.markdown("---")
 
@@ -163,31 +152,60 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("**Muhammad Shaheer Atiq**")
-    st.caption("Automotive Engineer | Electric Vehicles")
-    st.caption("Pakistan")
+    st.caption("Automotive Engineer")
+    st.caption("Electric Vehicle Technology | Pakistan")
 
-# --------------------------------------------------
+# ==================================================
 # HOME PAGE
-# --------------------------------------------------
+# ==================================================
 
 if page == "Home":
 
-    st.markdown("""
-    <div class="hero">
-        <h1>Muhammad Shaheer Atiq</h1>
-        <h3>Automotive Engineer | Electric Vehicle Technology</h3>
-        <p>
-        An automotive engineering graduate with professional experience
-        in electric vehicle after-sales technical support, vehicle diagnostics,
-        engineering analysis, and technical problem-solving.
-        I am interested in sustainable transportation, electric mobility,
-        and advanced automotive technologies.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    col1, col2 = st.columns([2, 1], gap="large")
 
-    st.markdown('<div class="section-title">Professional Overview</div>',
-                unsafe_allow_html=True)
+    with col1:
+
+        st.markdown("""
+        <div class="hero">
+            <h1>Muhammad Shaheer Atiq</h1>
+
+            <h3>
+            Automotive Engineer | Electric Vehicle Technology
+            </h3>
+
+            <p>
+            An Automotive Engineering graduate with professional
+            experience in electric vehicle after-sales technical
+            support, vehicle diagnostics, engineering analysis,
+            and technical problem-solving.
+            </p>
+
+            <p>
+            Interested in electric mobility, sustainable
+            transportation, battery thermal management,
+            and advanced automotive technologies.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+
+        if PROFILE_IMAGE.exists():
+            st.image(
+                str(PROFILE_IMAGE),
+                width=280,
+                caption="Automotive Engineer"
+            )
+        else:
+            st.warning(
+                "Profile picture not found. "
+                "Please upload images/profile.webp to GitHub."
+            )
+
+    st.markdown(
+        '<div class="section-title">Professional Overview</div>',
+        unsafe_allow_html=True
+    )
 
     col1, col2, col3 = st.columns(3)
 
@@ -195,7 +213,10 @@ if page == "Home":
         st.markdown("""
         <div class="info-card">
             <h3>🚗 Automotive Engineering</h3>
-            <p>Vehicle systems, automotive electronics, diagnostics and engineering analysis.</p>
+            <p>
+            Vehicle systems, automotive electronics,
+            diagnostics and engineering analysis.
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -203,7 +224,10 @@ if page == "Home":
         st.markdown("""
         <div class="info-card">
             <h3>⚡ Electric Mobility</h3>
-            <p>Electric vehicle technology, after-sales support and sustainable transportation.</p>
+            <p>
+            Electric vehicle technology, after-sales
+            support and sustainable transportation.
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -211,12 +235,14 @@ if page == "Home":
         st.markdown("""
         <div class="info-card">
             <h3>🔬 Engineering Analysis</h3>
-            <p>CFD simulation, structural analysis, lightweight design and testing.</p>
+            <p>
+            CFD simulation, structural analysis,
+            lightweight design and testing.
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown('<div class="section-title">Areas of Interest</div>',
-                unsafe_allow_html=True)
+    st.markdown("### Areas of Interest")
 
     interests = [
         "Electric Vehicles",
@@ -229,55 +255,56 @@ if page == "Home":
     ]
 
     st.markdown(
-        " ".join([f'<span class="tag">{item}</span>' for item in interests]),
+        " ".join(
+            [f'<span class="tag">{item}</span>' for item in interests]
+        ),
         unsafe_allow_html=True
     )
 
-    st.markdown("---")
-    st.caption("Welcome to my engineering portfolio.")
-
-# --------------------------------------------------
+# ==================================================
 # ABOUT ME
-# --------------------------------------------------
+# ==================================================
 
 elif page == "About Me":
 
     st.title("About Me")
 
     st.write("""
-    I am an Automotive Engineering graduate from the University of
-    Engineering and Technology (UET), Lahore, with a strong academic
-    background and practical exposure to automotive engineering.
+    I am an Automotive Engineering graduate from the
+    University of Engineering and Technology (UET), Lahore.
 
-    My academic journey developed my understanding of vehicle systems,
-    automotive electronics, hybrid and electric vehicles, energy storage,
-    and engineering design.
+    My academic background has developed my understanding
+    of vehicle systems, automotive electronics, hybrid and
+    electric vehicles, energy storage, and engineering design.
 
-    Currently, I work in the After-Sales Department at Capital Smart Motors
-    (Pvt.) Ltd., where I support electric vehicle technical operations.
-    My responsibilities include reviewing dealership technical reports,
-    supporting vehicle diagnosis, coordinating critical technical cases
-    with international OEMs, and assisting in root cause analysis.
+    Currently, I work in the After-Sales Department at
+    Capital Smart Motors (Pvt.) Ltd., where I support
+    electric vehicle technical operations.
 
-    I am particularly interested in electric vehicle technology,
-    sustainable transportation, battery thermal management, and
-    engineering solutions that improve vehicle efficiency and performance.
+    My responsibilities include reviewing dealership
+    technical reports, supporting vehicle diagnosis,
+    coordinating critical technical cases with international
+    OEMs, and assisting in Root Cause Analysis.
+
+    I am particularly interested in electric vehicle
+    technology, sustainable transportation, battery thermal
+    management, and improving vehicle efficiency.
     """)
 
-    st.markdown("### My Engineering Interests")
+    st.markdown("### Engineering Interests")
 
     st.markdown("""
     - Electric vehicle systems and technology
     - Battery thermal management
     - Sustainable transportation
     - Automotive electronics and control systems
-    - Vehicle structural design and lightweight optimization
-    - Computational fluid dynamics and finite element analysis
+    - Vehicle structural design
+    - Computational fluid dynamics
     """)
 
-# --------------------------------------------------
+# ==================================================
 # EXPERIENCE
-# --------------------------------------------------
+# ==================================================
 
 elif page == "Experience":
 
@@ -287,18 +314,24 @@ elif page == "Experience":
     <div class="project-card">
         <h3>Technical Support Engineer – After-Sales Department</h3>
         <h4>Capital Smart Motors (Pvt.) Ltd.</h4>
-        <p class="small-note">Electric Vehicle Industry | Pakistan</p>
-        <p>
-        Supporting dealerships across Pakistan in electric vehicle
-        technical operations, diagnosis and after-sales activities.
+
+        <p class="small-note">
+        Electric Vehicle Industry | Pakistan
         </p>
+
+        <p>
+        Supporting dealerships across Pakistan in electric
+        vehicle technical operations, diagnosis and
+        after-sales activities.
+        </p>
+
         <ul>
-            <li>Review dealership technical reports and provide technical solutions.</li>
-            <li>Support regional teams in diagnosing and resolving vehicle issues.</li>
-            <li>Coordinate with international OEMs on critical technical cases.</li>
-            <li>Assist in preparing Root Cause Analysis (RCA) reports.</li>
+            <li>Review dealership technical reports and provide solutions.</li>
+            <li>Support regional teams in diagnosing vehicle issues.</li>
+            <li>Coordinate with international OEMs on critical cases.</li>
+            <li>Assist in preparing Root Cause Analysis reports.</li>
             <li>Support warranty claims and technical case management.</li>
-            <li>Help dealerships understand EV technology and support customer adaptation.</li>
+            <li>Help dealerships understand EV technology.</li>
         </ul>
     </div>
     """, unsafe_allow_html=True)
@@ -306,15 +339,15 @@ elif page == "Experience":
     st.markdown("### Professional Exposure")
 
     st.write("""
-    Through my professional role, I have gained practical exposure to
-    electric vehicle after-sales operations, dealership technical support,
-    warranty procedures, vehicle inspection, and communication with
-    international manufacturers.
+    Practical exposure to electric vehicle after-sales
+    operations, dealership technical support, warranty
+    procedures, vehicle inspection, and international
+    manufacturer coordination.
     """)
 
-# --------------------------------------------------
+# ==================================================
 # PROJECTS
-# --------------------------------------------------
+# ==================================================
 
 elif page == "Projects":
 
@@ -325,12 +358,11 @@ elif page == "Projects":
         <h3>01. CFD Analysis of Formula One Car Aerodynamics</h3>
         <p><b>Tools:</b> SolidWorks, ANSYS Workbench, ANSYS Fluent</p>
         <p>
-        Conducted aerodynamic analysis of a Formula One vehicle to
-        understand airflow behaviour and its influence on aerodynamic
-        performance.
+        Conducted aerodynamic analysis of a Formula One vehicle
+        to study airflow behaviour and aerodynamic performance.
         </p>
         <ul>
-            <li>Developed the vehicle geometry using SolidWorks.</li>
+            <li>Developed vehicle geometry using SolidWorks.</li>
             <li>Prepared the computational domain and mesh.</li>
             <li>Performed external flow simulation using ANSYS Fluent.</li>
             <li>Studied aerodynamic drag, lift and downforce.</li>
@@ -339,11 +371,11 @@ elif page == "Projects":
 
     <div class="project-card">
         <h3>02. Lightweight Design of a Heavy-Duty Truck Chassis</h3>
-        <p><b>Tools:</b> SolidWorks, ANSYS Workbench – Static Structural</p>
+        <p><b>Tools:</b> SolidWorks, ANSYS Workbench</p>
         <p>
-        Studied the structural behaviour of a conventional 22-wheeler
-        truck chassis and explored stress-based material reduction
-        to support lightweight vehicle design.
+        Studied the structural behaviour of a conventional
+        22-wheeler truck chassis and explored stress-based
+        material reduction for lightweight design.
         </p>
         <ul>
             <li>Designed the chassis using SolidWorks.</li>
@@ -357,34 +389,34 @@ elif page == "Projects":
         <h3>03. Performance Analysis of Ethanol-Gasoline Blends</h3>
         <p><b>Focus:</b> Alternative Fuels and Sustainability</p>
         <p>
-        Investigated the performance of gasoline blended with ethanol
-        at different concentrations, ranging from E10 to E90, to
-        understand the potential of alternative fuels.
+        Investigated gasoline blended with ethanol at different
+        concentrations, ranging from E10 to E90, to understand
+        the potential of alternative fuels.
         </p>
     </div>
 
     <div class="project-card">
         <h3>04. Three-Wheel Loader Performance Testing</h3>
-        <p><b>Focus:</b> Vehicle Testing and Performance Evaluation</p>
+        <p><b>Focus:</b> Vehicle Testing</p>
         <p>
         Participated in vehicle performance testing, including
-        acceleration, slope performance, braking and emissions evaluation.
+        acceleration, slope performance, braking and emissions.
         </p>
     </div>
 
     <div class="project-card">
         <h3>05. Automotive Radiator Testing</h3>
-        <p><b>Focus:</b> Thermal Engineering and Heat Transfer</p>
+        <p><b>Focus:</b> Thermal Engineering</p>
         <p>
         Studied radiator performance through coolant temperature,
-        flow rate, heat rejection and thermal effectiveness measurements.
+        flow rate, heat rejection and thermal effectiveness.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-# --------------------------------------------------
+# ==================================================
 # TECHNICAL SKILLS
-# --------------------------------------------------
+# ==================================================
 
 elif page == "Technical Skills":
 
@@ -394,7 +426,7 @@ elif page == "Technical Skills":
 
     skills = {
         "SolidWorks": "3D modelling and engineering design",
-        "ANSYS Workbench": "Finite element analysis and structural simulation",
+        "ANSYS Workbench": "Structural analysis and simulation",
         "ANSYS Fluent": "Computational fluid dynamics",
         "MATLAB": "Engineering calculations and analysis",
         "AutoCAD": "Technical drawings and drafting"
@@ -410,7 +442,7 @@ elif page == "Technical Skills":
     knowledge = [
         "Automotive Electronics",
         "Electric and Hybrid Vehicles",
-        "Vehicle Instrumentation and Control Systems",
+        "Vehicle Instrumentation and Control",
         "Energy Storage Technologies",
         "Vehicle Dynamics",
         "Thermodynamics",
@@ -421,7 +453,9 @@ elif page == "Technical Skills":
     ]
 
     st.markdown(
-        " ".join([f'<span class="tag">{item}</span>' for item in knowledge]),
+        " ".join(
+            [f'<span class="tag">{item}</span>' for item in knowledge]
+        ),
         unsafe_allow_html=True
     )
 
@@ -433,13 +467,13 @@ elif page == "Technical Skills":
     - Root Cause Analysis
     - Technical reporting
     - Team coordination
-    - Communication with international OEMs
+    - International OEM coordination
     - Dealership technical support
     """)
 
-# --------------------------------------------------
+# ==================================================
 # EDUCATION AND ACHIEVEMENTS
-# --------------------------------------------------
+# ==================================================
 
 elif page == "Education & Achievements":
 
@@ -450,22 +484,19 @@ elif page == "Education & Achievements":
         <h3>Bachelor of Science – Automotive Engineering</h3>
         <h4>University of Engineering and Technology (UET), Lahore</h4>
         <p>
-        Graduated with a strong academic record and specialization
-        in automotive engineering subjects.
+        Graduated with a strong academic record and a
+        background in automotive engineering.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown("### Academic Achievements")
 
-    achievements = [
-        "Gold Medal",
-        "Highest CGPA in the Batch",
-        "Six Dean's Honour Roll Awards"
-    ]
-
-    for item in achievements:
-        st.markdown(f"- 🏅 {item}")
+    st.markdown("""
+    - 🏅 Gold Medal
+    - 🏅 Highest CGPA in the Batch
+    - 🏅 Six Dean's Honour Roll Awards
+    """)
 
     st.markdown("---")
     st.markdown("### Relevant Academic Subjects")
@@ -482,13 +513,15 @@ elif page == "Education & Achievements":
     ]
 
     st.markdown(
-        " ".join([f'<span class="tag">{item}</span>' for item in subjects]),
+        " ".join(
+            [f'<span class="tag">{item}</span>' for item in subjects]
+        ),
         unsafe_allow_html=True
     )
 
-# --------------------------------------------------
+# ==================================================
 # CONTACT
-# --------------------------------------------------
+# ==================================================
 
 elif page == "Contact":
 
@@ -506,22 +539,21 @@ elif page == "Contact":
     st.write("**Location:** Pakistan")
 
     st.markdown("""
-    Replace the example links below with your actual profiles:
-
     - [LinkedIn](https://www.linkedin.com/)
     - [GitHub](https://github.com/)
     """)
 
     st.info(
-        "Add your professional email address and profile links "
-        "to make this contact section complete."
+        "Replace the example LinkedIn and GitHub links "
+        "with your actual profile URLs."
     )
 
-# --------------------------------------------------
+# ==================================================
 # FOOTER
-# --------------------------------------------------
+# ==================================================
 
 st.markdown("---")
+
 st.markdown(
     "<p style='text-align:center; color:#94a3b8;'>"
     "© 2026 Muhammad Shaheer Atiq | Engineering Portfolio"
