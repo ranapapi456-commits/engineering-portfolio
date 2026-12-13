@@ -7,18 +7,18 @@ from pathlib import Path
 # ==================================================
 
 st.set_page_config(
-    page_title="Engineering Portfolio | Muhammad Shaheer Atiq",
+    page_title="Muhammad Shaheer Atiq | Engineering Portfolio",
     page_icon="⚙️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ==================================================
-# PROFILE IMAGE PATH
+# FILE PATHS
 # ==================================================
 
 BASE_DIR = Path(__file__).parent
-PROFILE_IMAGE = BASE_DIR / "images" / "profile.webp"
+PROFILE_IMAGE = BASE_DIR / "profile.webp"
 
 # ==================================================
 # CUSTOM CSS
@@ -62,7 +62,7 @@ html, body, [class*="css"] {
 
 .hero h1 {
     color: #ffffff;
-    font-size: 2.5rem;
+    font-size: 2.4rem;
     font-weight: 800;
 }
 
@@ -129,7 +129,7 @@ hr {
 """, unsafe_allow_html=True)
 
 # ==================================================
-# SIDEBAR
+# SIDEBAR NAVIGATION
 # ==================================================
 
 with st.sidebar:
@@ -153,7 +153,8 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("**Muhammad Shaheer Atiq**")
     st.caption("Automotive Engineer")
-    st.caption("Electric Vehicle Technology | Pakistan")
+    st.caption("Electric Vehicle Technology")
+    st.caption("Pakistan")
 
 # ==================================================
 # HOME PAGE
@@ -190,16 +191,19 @@ if page == "Home":
 
     with col2:
 
-        if PROFILE_IMAGE.exists():
+        if PROFILE_IMAGE.is_file():
+
             st.image(
                 str(PROFILE_IMAGE),
                 width=280,
-                caption="Automotive Engineer"
+                caption="Muhammad Shaheer Atiq"
             )
+
         else:
+
             st.warning(
                 "Profile picture not found. "
-                "Please upload images/profile.webp to GitHub."
+                "Please upload profile.webp to the repository root."
             )
 
     st.markdown(
@@ -210,6 +214,7 @@ if page == "Home":
     col1, col2, col3 = st.columns(3)
 
     with col1:
+
         st.markdown("""
         <div class="info-card">
             <h3>🚗 Automotive Engineering</h3>
@@ -221,6 +226,7 @@ if page == "Home":
         """, unsafe_allow_html=True)
 
     with col2:
+
         st.markdown("""
         <div class="info-card">
             <h3>⚡ Electric Mobility</h3>
@@ -232,6 +238,7 @@ if page == "Home":
         """, unsafe_allow_html=True)
 
     with col3:
+
         st.markdown("""
         <div class="info-card">
             <h3>🔬 Engineering Analysis</h3>
@@ -303,7 +310,7 @@ elif page == "About Me":
     """)
 
 # ==================================================
-# EXPERIENCE
+# PROFESSIONAL EXPERIENCE
 # ==================================================
 
 elif page == "Experience":
@@ -312,7 +319,9 @@ elif page == "Experience":
 
     st.markdown("""
     <div class="project-card">
+
         <h3>Technical Support Engineer – After-Sales Department</h3>
+
         <h4>Capital Smart Motors (Pvt.) Ltd.</h4>
 
         <p class="small-note">
@@ -326,13 +335,14 @@ elif page == "Experience":
         </p>
 
         <ul>
-            <li>Review dealership technical reports and provide solutions.</li>
-            <li>Support regional teams in diagnosing vehicle issues.</li>
-            <li>Coordinate with international OEMs on critical cases.</li>
+            <li>Review dealership technical reports and provide technical solutions.</li>
+            <li>Support regional teams in diagnosing and resolving vehicle issues.</li>
+            <li>Coordinate with international OEMs on critical technical cases.</li>
             <li>Assist in preparing Root Cause Analysis reports.</li>
             <li>Support warranty claims and technical case management.</li>
-            <li>Help dealerships understand EV technology.</li>
+            <li>Help dealerships understand EV technology and support customer adaptation.</li>
         </ul>
+
     </div>
     """, unsafe_allow_html=True)
 
@@ -346,7 +356,7 @@ elif page == "Experience":
     """)
 
 # ==================================================
-# PROJECTS
+# ENGINEERING PROJECTS
 # ==================================================
 
 elif page == "Projects":
@@ -355,62 +365,84 @@ elif page == "Projects":
 
     st.markdown("""
     <div class="project-card">
+
         <h3>01. CFD Analysis of Formula One Car Aerodynamics</h3>
+
         <p><b>Tools:</b> SolidWorks, ANSYS Workbench, ANSYS Fluent</p>
+
         <p>
         Conducted aerodynamic analysis of a Formula One vehicle
         to study airflow behaviour and aerodynamic performance.
         </p>
+
         <ul>
             <li>Developed vehicle geometry using SolidWorks.</li>
             <li>Prepared the computational domain and mesh.</li>
             <li>Performed external flow simulation using ANSYS Fluent.</li>
             <li>Studied aerodynamic drag, lift and downforce.</li>
         </ul>
+
     </div>
 
     <div class="project-card">
+
         <h3>02. Lightweight Design of a Heavy-Duty Truck Chassis</h3>
+
         <p><b>Tools:</b> SolidWorks, ANSYS Workbench</p>
+
         <p>
         Studied the structural behaviour of a conventional
         22-wheeler truck chassis and explored stress-based
         material reduction for lightweight design.
         </p>
+
         <ul>
             <li>Designed the chassis using SolidWorks.</li>
             <li>Performed static structural analysis.</li>
             <li>Identified regions with lower stress levels.</li>
             <li>Explored opportunities for material reduction.</li>
         </ul>
+
     </div>
 
     <div class="project-card">
+
         <h3>03. Performance Analysis of Ethanol-Gasoline Blends</h3>
+
         <p><b>Focus:</b> Alternative Fuels and Sustainability</p>
+
         <p>
         Investigated gasoline blended with ethanol at different
         concentrations, ranging from E10 to E90, to understand
         the potential of alternative fuels.
         </p>
+
     </div>
 
     <div class="project-card">
+
         <h3>04. Three-Wheel Loader Performance Testing</h3>
+
         <p><b>Focus:</b> Vehicle Testing</p>
+
         <p>
         Participated in vehicle performance testing, including
         acceleration, slope performance, braking and emissions.
         </p>
+
     </div>
 
     <div class="project-card">
+
         <h3>05. Automotive Radiator Testing</h3>
+
         <p><b>Focus:</b> Thermal Engineering</p>
+
         <p>
         Studied radiator performance through coolant temperature,
         flow rate, heat rejection and thermal effectiveness.
         </p>
+
     </div>
     """, unsafe_allow_html=True)
 
@@ -433,6 +465,7 @@ elif page == "Technical Skills":
     }
 
     for skill, description in skills.items():
+
         st.markdown(f"**{skill}**")
         st.caption(description)
 
@@ -481,12 +514,16 @@ elif page == "Education & Achievements":
 
     st.markdown("""
     <div class="project-card">
+
         <h3>Bachelor of Science – Automotive Engineering</h3>
+
         <h4>University of Engineering and Technology (UET), Lahore</h4>
+
         <p>
         Graduated with a strong academic record and a
         background in automotive engineering.
         </p>
+
     </div>
     """, unsafe_allow_html=True)
 
