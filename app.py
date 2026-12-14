@@ -222,7 +222,7 @@ def section_anchor(anchor_id):
 # SAME DESIGN AS YOUR ORIGINAL CODE
 # =====================================================
 
-nav_col1, nav_col2 = st.columns([1, 4])
+nav_col1, nav_col2 = st.columns([0.8, 5.2])
 
 with nav_col1:
 
