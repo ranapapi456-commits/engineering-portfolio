@@ -107,11 +107,27 @@ p, li, label {
 }
 
 /* Top navigation - original styling retained */
+/* Top navigation - single horizontal line */
 div[data-testid="stRadio"] > div {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
+
+div[data-testid="stRadio"] label {
+    padding: 6px 8px;
+    margin: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+div[data-testid="stRadio"] label p {
+    font-size: 11px !important;
+    white-space: nowrap;
 }
 
 div[data-testid="stRadio"] label {
