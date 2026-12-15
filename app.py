@@ -6,7 +6,7 @@ import streamlit as st
 # =====================================================
 
 st.set_page_config(
-    page_title="Engr. Muhammad Shaheer Atiq | Portfolio",
+    page_title="Engr. Mian Muhammad Shaheer | Portfolio",
     page_icon="👨‍🎓",
     layout="wide",
     initial_sidebar_state="collapsed"
